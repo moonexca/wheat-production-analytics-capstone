@@ -40,6 +40,8 @@ The goal is not only to produce a model. It is to understand which features carr
 - [Report_HdIP_Adriana_Soledad_Yash.docx](./Report_HdIP_Adriana_Soledad_Yash.docx): written report
 - [wheat_production_data.xlsx](./wheat_production_data.xlsx): source dataset used in the analysis
 
+This portfolio version excludes duplicate local archive copies that were part of the original working folder but did not add analytical value to the public repository.
+
 ## Environment
 
 The notebook uses Python packages including:
