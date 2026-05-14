@@ -1,53 +1,40 @@
 # Wheat Production Analytics Capstone
 
-Academic capstone project by **Soledad Yash** exploring wheat production performance through data preparation, exploratory analysis, statistical testing, dimensionality reduction, and predictive modelling.
+Agriculture looks simple only from a distance. Up close, every yield carries the weight of weather, cost, soil, timing, pests, labour, and decisions taken under imperfect knowledge. This project was built in that space, where production is never just biological and never just economic, but always both at once.
 
-## Overview
+This repository contains an academic capstone by **Soledad Yash** on wheat production analytics. The work studies how agronomic, operational, and climate-related variables shape yield, profitability, and business interpretation. It treats data preparation not as a preliminary nuisance, but as part of the argument itself: how we clean, compare, and structure information changes what can be seen.
 
-This repository contains a historical academic capstone developed for coursework at **CCT College Dublin**. The project analyses a wheat production dataset in order to understand how agronomic, operational, and climate-related variables influence yield, profitability, and decision making.
+## What this project does
 
-The work combines:
+The notebook follows a workflow aligned with **CRISP-DM** and moves through several layers of analysis:
 
-- structured data preparation
-- exploratory data analysis
-- feature engineering
-- **PCA** and **LDA**
-- inferential statistics including **ANOVA**
+- descriptive profiling of the raw dataset
+- missing-value handling and cleanup
+- feature engineering around revenue, efficiency, cost, and risk
+- exploratory analysis of relationships and distributions
+- dimensionality reduction through **PCA** and **LDA**
+- hypothesis testing through **ANOVA**
 - predictive modelling for yield-oriented outcomes
 
-The overall framing treats agriculture as an operational system shaped by uncertainty, resource efficiency, climate variability, and business constraints.
+The goal is not only to produce a model. It is to understand which features carry explanatory force, which relationships remain fragile, and how analytical choices can translate into operational recommendations.
 
-## Project Goals
+## Main analytical components
 
-The project investigates how local production outcomes can be interpreted through a broader agroeconomic and climate-aware lens. Key aims include:
-
-- improving the analytical quality of a wheat production dataset
-- identifying meaningful agronomic and economic patterns
-- testing whether soil, weather, input intensity, and engineered features explain yield differences
-- comparing modelling approaches for predictive usefulness
-- translating findings into practical recommendations
-
-## Methods
-
-The notebook reflects a workflow aligned with **CRISP-DM**, including:
-
-- descriptive profiling of raw variables
-- missing-value handling
-- feature engineering for revenue, net profit, efficiency, and risk measures
-- post-engineering cleanup
-- exploratory visualisation
+- data preparation
+- exploratory data analysis
+- feature engineering
 - correlation analysis
 - **Principal Component Analysis**
 - **Linear Discriminant Analysis**
-- **ANOVA / hypothesis testing**
-- comparison of predictive models such as:
+- **ANOVA / statistical testing**
+- predictive modelling with:
   - linear regression
   - ridge regression
   - support vector regression
   - random forest
   - gradient boosting
 
-## Repository Contents
+## Repository contents
 
 - [Hdip_ADRIANA_SOLEDAD_YASH_2025.ipynb](./Hdip_ADRIANA_SOLEDAD_YASH_2025.ipynb): main notebook
 - [Report_HdIP_Adriana_Soledad_Yash.docx](./Report_HdIP_Adriana_Soledad_Yash.docx): written report
@@ -67,42 +54,40 @@ The notebook uses Python packages including:
 
 See [requirements.txt](./requirements.txt) for a compact environment list.
 
-## Reproducibility Notes
+## Why it matters
+
+This project reflects interests that continue to shape my work:
+
+- operational systems under constraint
+- analytics as a way to clarify uncertainty
+- decision support rooted in real process variables
+- machine learning used with interpretation, not spectacle
+
+## Reproducibility notes
 
 - This repository is published as a **historical academic project**.
-- It has been cleaned for portfolio presentation, but it is not intended to represent a production-ready software package.
-- The notebook preserves the style and structure of the original academic workflow.
-- Some analytical choices reflect the assignment context and time constraints of coursework.
+- It has been cleaned for portfolio presentation, but it does not aim to mimic a production software package.
+- The notebook preserves the cadence and structure of the original academic workflow.
 
-## Academic and IP Statement
+## Academic and IP statement
 
-This repository contains academic work authored by **Soledad Yash** and is shared for portfolio and research-communication purposes.
+This repository contains academic work authored by **Soledad Yash** and is shared for portfolio and research communication.
 
 - The analysis, interpretation, and presentation are published here as academic work.
-- External references and any public contextual datasets remain subject to their original ownership and terms of use.
-- Mention of the academic institution provides context only and does not imply institutional endorsement of this publication.
+- External references and contextual datasets remain subject to their original terms of use.
+- The university context is acknowledged for transparency, not endorsement.
 
 See [ACADEMIC_USE_AND_IP.md](./ACADEMIC_USE_AND_IP.md) for the extended statement.
 
-## AI Use Disclosure
+## AI use disclosure
 
-AI-assisted support may have been used in limited surrounding tasks such as drafting support, clarification, or editing assistance. Final responsibility for analytical decisions, validation, interpretation, and publication remains with **Soledad Yash**.
+AI-assisted support may have been used in limited surrounding tasks such as drafting support, wording clarification, or editing assistance. Final responsibility for analytical choices, validation, interpretation, and publication remains with **Soledad Yash**.
 
 See [AI_USE_DISCLOSURE.md](./AI_USE_DISCLOSURE.md) for a fuller note on limitations, responsible use, and security awareness.
-
-## Portfolio Relevance
-
-This project supports a portfolio narrative around:
-
-- data analytics
-- data preparation and feature engineering
-- operational decision support
-- risk-aware interpretation under uncertainty
-- applied machine learning in business-facing contexts
 
 ## Author
 
 **Soledad Yash**  
 Dublin, Ireland  
 [LinkedIn](https://www.linkedin.com/in/soledad-yash)  
-[GitHub](https://github.com/asolyash)
+[GitHub](https://github.com/moonexca)
