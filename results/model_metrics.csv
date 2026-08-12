@@ -1,0 +1,4 @@
+model,rmse_mean,rmse_std,mae_mean,r2_mean,r2_std
+Median baseline,1.6999,0.0485,1.4601,-0.004,0.0033
+Ridge regression,1.7184,0.0563,1.476,-0.0257,0.0098
+Random forest,1.7453,0.0379,1.4901,-0.0588,0.0202
