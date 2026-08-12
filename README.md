@@ -1,95 +1,79 @@
-# Wheat Production Analytics Capstone
+# Wheat Production Analytics
 
-Agriculture looks simple only from a distance. Up close, every yield carries the weight of weather, cost, soil, timing, pests, labour, and decisions taken under imperfect knowledge. This project was built in that space, where production is never just biological and never just economic, but always both at once.
+Leakage-safe modelling and statistical analysis of wheat yield using agronomic,
+operational, economic, and environmental variables.
 
-This repository contains an academic capstone by **Soledad Yash** on wheat production analytics. The work studies how agronomic, operational, and climate-related variables shape yield, profitability, and business interpretation. It treats data preparation not as a preliminary nuisance, but as part of the argument itself: how we clean, compare, and structure information changes what can be seen.
+## At a glance
 
-## What this project does
+- **Problem:** estimate crop yield and identify decision-relevant drivers.
+- **Data:** 900 observations with region, weather, soil, input, pest, cost, and
+  satisfaction variables.
+- **Methods:** exploratory analysis, hypothesis testing, PCA/LDA in the historical
+  notebook, plus a corrected cross-validated regression benchmark.
+- **Stack:** Python, pandas, scikit-learn, scipy, statsmodels, matplotlib, seaborn.
+- **Validation:** median baseline, ridge regression, and random forest under the
+  same five-fold split.
 
-The notebook follows a workflow aligned with **CRISP-DM** and moves through several layers of analysis:
+## Headline result
 
-- descriptive profiling of the raw dataset
-- missing-value handling and cleanup
-- feature engineering around revenue, efficiency, cost, and risk
-- exploratory analysis of relationships and distributions
-- dimensionality reduction through **PCA** and **LDA**
-- hypothesis testing through **ANOVA**
-- predictive modelling for yield-oriented outcomes
+The median baseline achieved the lowest cross-validated RMSE (`1.6999 tons/ha`).
+Ridge regression (`1.7184`) and random forest (`1.7453`) did not improve on it,
+and both produced negative mean R². Once target-derived features are removed,
+this dataset does not provide credible evidence of useful out-of-sample yield
+prediction. That is the technically important result.
 
-The goal is not only to produce a model. It is to understand which features carry explanatory force, which relationships remain fragile, and how analytical choices can translate into operational recommendations.
+![Leakage-safe model comparison](results/model_comparison.png)
 
-## Main analytical components
+## Why the portfolio model differs from the academic notebook
 
-- data preparation
-- exploratory data analysis
-- feature engineering
-- correlation analysis
-- **Principal Component Analysis**
-- **Linear Discriminant Analysis**
-- **ANOVA / statistical testing**
-- predictive modelling with:
-  - linear regression
-  - ridge regression
-  - support vector regression
-  - random forest
-  - gradient boosting
+The historical notebook engineered several useful descriptive variables from
+`Crop Yield (tons/ha)`, including fertilizer efficiency, climate efficiency,
+profit, and cost per ton. Those variables are valid for retrospective business
+analysis, but they cannot be used to predict the yield from which they were
+calculated.
 
-## Repository contents
+The portfolio pipeline therefore uses only source variables that do **not**
+contain the target algebraically. This produces more modest, but defensible,
+performance. The exact metrics are committed in
+[`results/model_metrics.csv`](results/model_metrics.csv).
 
-- [Hdip_ADRIANA_SOLEDAD_YASH_2025.ipynb](./Hdip_ADRIANA_SOLEDAD_YASH_2025.ipynb): main notebook
-- [Report_HdIP_Adriana_Soledad_Yash.docx](./Report_HdIP_Adriana_Soledad_Yash.docx): written report
-- [wheat_production_data.xlsx](./wheat_production_data.xlsx): source dataset used in the analysis
+## Reproduce the corrected benchmark
 
-This portfolio version excludes duplicate local archive copies that were part of the original working folder but did not add analytical value to the public repository.
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m src.modeling
+pytest -q
+```
 
-## Environment
+## Repository map
 
-The notebook uses Python packages including:
+- [`src/modeling.py`](src/modeling.py): leakage-safe preprocessing, models, and CV
+- [`tests/test_modeling.py`](tests/test_modeling.py): feature-contract and smoke tests
+- [`results/`](results): reproducible metrics and comparison chart
+- [`Hdip_ADRIANA_SOLEDAD_YASH_2025.ipynb`](Hdip_ADRIANA_SOLEDAD_YASH_2025.ipynb):
+  historical academic workflow and narrative
+- [`Report_HdIP_Adriana_Soledad_Yash.docx`](Report_HdIP_Adriana_Soledad_Yash.docx):
+  submitted report
+- [`wheat_production_data.xlsx`](wheat_production_data.xlsx): source dataset
 
-- `pandas`
-- `numpy`
-- `matplotlib`
-- `seaborn`
-- `scikit-learn`
-- `scipy`
-- `statsmodels`
+## Interpretation and limitations
 
-See [requirements.txt](./requirements.txt) for a compact environment list.
-
-## Why it matters
-
-This project reflects interests that continue to shape my work:
-
-- operational systems under constraint
-- analytics as a way to clarify uncertainty
-- decision support rooted in real process variables
-- machine learning used with interpretation, not spectacle
-
-## Reproducibility notes
-
-- This repository is published as a **historical academic project**.
-- It has been cleaned for portfolio presentation, but it does not aim to mimic a production software package.
-- The notebook preserves the cadence and structure of the original academic workflow.
-
-## Academic and IP statement
-
-This repository contains academic work authored by **Soledad Yash** and is shared for portfolio and research communication.
-
-- The analysis, interpretation, and presentation are published here as academic work.
-- External references and contextual datasets remain subject to their original terms of use.
-- The university context is acknowledged for transparency, not endorsement.
-
-See [ACADEMIC_USE_AND_IP.md](./ACADEMIC_USE_AND_IP.md) for the extended statement.
-
-## AI use disclosure
-
-AI-assisted support may have been used in limited surrounding tasks such as drafting support, wording clarification, or editing assistance. Final responsibility for analytical choices, validation, interpretation, and publication remains with **Soledad Yash**.
-
-See [AI_USE_DISCLOSURE.md](./AI_USE_DISCLOSURE.md) for a fuller note on limitations, responsible use, and security awareness.
+- Cross-validation estimates generalisation within this dataset; it is not proof
+  of performance across future growing seasons or new geographies.
+- The dataset does not provide a natural temporal or farm-level grouping, so a
+  shuffled five-fold benchmark is used and stated explicitly.
+- Outcome-derived ratios remain useful for descriptive analysis, but are excluded
+  from predictive features.
+- No causal claim is made from feature importance or association alone.
 
 ## Author
 
-**Soledad Yash**  
-Dublin, Ireland  
-[LinkedIn](https://www.linkedin.com/in/soledad-yash)  
+**Soledad Yash** · Dublin, Ireland<br>
+[LinkedIn](https://www.linkedin.com/in/soledad-yash) ·
 [GitHub](https://github.com/moonexca)
+
+Academic context and responsible-use notes are available in
+[`ACADEMIC_USE_AND_IP.md`](ACADEMIC_USE_AND_IP.md) and
+[`AI_USE_DISCLOSURE.md`](AI_USE_DISCLOSURE.md).
